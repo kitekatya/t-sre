@@ -832,7 +832,7 @@
       ],
       "datasource": "victoriametrics",
       "decimals": 2,
-      "description": "Size of all databases in $Instance.\n\nSource: pg_database_size()",
+      "description": "Size of all databases in $Instance.\n\nSource: pg_database_size_bytes()",
       "fieldConfig": {
         "defaults": {
           "custom": {}
@@ -892,7 +892,7 @@
       "tableColumn": "",
       "targets": [
         {
-          "expr": "sum(pg_database_size{instance=\"$Instance\"})",
+          "expr": "sum(pg_database_size_bytes{instance=\"$Instance\"})",
           "refId": "A"
         }
       ],
@@ -2409,10 +2409,10 @@
             "ymax": null,
             "ymin": null
           },
-          "tableColumn": "pg_database_size{datname=\"grafana\", instance=\"db01vp-nbg6a.obs.noris.net:9187\", job=\"postgres-exporter\", server=\"213.95.132.73:5432\"}",
+          "tableColumn": "pg_database_size_bytes{datname=\"grafana\", instance=\"db01vp-nbg6a.obs.noris.net:9187\", job=\"postgres-exporter\", server=\"213.95.132.73:5432\"}",
           "targets": [
             {
-              "expr": "pg_database_size{instance=\"$Instance\",datname=\"$Database\"}",
+              "expr": "pg_database_size_bytes{instance=\"$Instance\",datname=~\"$Database\"}",
               "refId": "A"
             }
           ],
@@ -2664,7 +2664,7 @@
           "tableColumn": "",
           "targets": [
             {
-              "expr": "sum((rate(pg_stat_database_xact_commit{instance=\"$Instance\",datname=\"$Database\"}[$Interval])))+sum((rate(pg_stat_database_xact_rollback{instance=\"$Instance\",datname=\"$Database\"}[$Interval])))",
+              "expr": "sum((rate(pg_stat_database_xact_commit{instance=\"$Instance\",datname=~\"$Database\"}[$Interval])))+sum((rate(pg_stat_database_xact_rollback{instance=\"$Instance\",datname=~\"$Database\"}[$Interval])))",
               "interval": "",
               "legendFormat": "",
               "refId": "A"
@@ -2753,7 +2753,7 @@
           "steppedLine": false,
           "targets": [
             {
-              "expr": "sum by (state) (pg_stat_activity_count{instance=\"$Instance\",datname=\"$Database\"})",
+              "expr": "sum by (state) (pg_stat_activity_count{instance=\"$Instance\",datname=~\"$Database\"})",
               "legendFormat": "{{state}}",
               "refId": "A"
             }
@@ -2862,13 +2862,13 @@
           "steppedLine": false,
           "targets": [
             {
-              "expr": "rate(pg_stat_database_xact_commit{instance=\"$Instance\",datname=\"$Database\"}[$Interval])",
+              "expr": "rate(pg_stat_database_xact_commit{instance=\"$Instance\",datname=~\"$Database\"}[$Interval])",
               "interval": "",
               "legendFormat": "committed",
               "refId": "A"
             },
             {
-              "expr": "rate(pg_stat_database_xact_rollback{instance=\"$Instance\",datname=\"$Database\"}[$Interval])",
+              "expr": "rate(pg_stat_database_xact_rollback{instance=\"$Instance\",datname=~\"$Database\"}[$Interval])",
               "hide": false,
               "interval": "",
               "legendFormat": "rollback",
@@ -2973,19 +2973,19 @@
           "steppedLine": false,
           "targets": [
             {
-              "expr": "rate(pg_stat_database_tup_inserted{instance=\"$Instance\",datname=\"$Database\"}[$Interval])",
+              "expr": "rate(pg_stat_database_tup_inserted{instance=\"$Instance\",datname=~\"$Database\"}[$Interval])",
               "interval": "",
               "legendFormat": "Inserts",
               "refId": "A"
             },
             {
-              "expr": "rate(pg_stat_database_tup_updated{instance=\"$Instance\",datname=\"$Database\"}[$Interval])",
+              "expr": "rate(pg_stat_database_tup_updated{instance=\"$Instance\",datname=~\"$Database\"}[$Interval])",
               "interval": "",
               "legendFormat": "Updates",
               "refId": "B"
             },
             {
-              "expr": "rate(pg_stat_database_tup_deleted{instance=\"$Instance\",datname=\"$Database\"}[$Interval])",
+              "expr": "rate(pg_stat_database_tup_deleted{instance=\"$Instance\",datname=~\"$Database\"}[$Interval])",
               "interval": "",
               "legendFormat": "Deletes",
               "refId": "C"
@@ -3089,13 +3089,13 @@
           "steppedLine": false,
           "targets": [
             {
-              "expr": "rate(pg_stat_database_tup_fetched{instance=\"$Instance\",datname=\"$Database\"}[$Interval])",
+              "expr": "rate(pg_stat_database_tup_fetched{instance=\"$Instance\",datname=~\"$Database\"}[$Interval])",
               "interval": "",
               "legendFormat": "Fetched",
               "refId": "A"
             },
             {
-              "expr": "rate(pg_stat_database_tup_returned{instance=\"$Instance\",datname=\"$Database\"}[$Interval])",
+              "expr": "rate(pg_stat_database_tup_returned{instance=\"$Instance\",datname=~\"$Database\"}[$Interval])",
               "interval": "",
               "legendFormat": "Returned",
               "refId": "B"
@@ -3204,7 +3204,7 @@
           "steppedLine": false,
           "targets": [
             {
-              "expr": "sum by (mode) (pg_locks_count{instance=\"$Instance\",datname=\"$Database\"})",
+              "expr": "sum by (mode) (pg_locks_count{instance=\"$Instance\",datname=~\"$Database\"})",
               "legendFormat": "{{mode}}",
               "refId": "A"
             }
@@ -3314,7 +3314,7 @@
           "steppedLine": false,
           "targets": [
             {
-              "expr": "rate(pg_stat_database_deadlocks{instance=\"$Instance\",datname=\"$Database\"}[$Interval])",
+              "expr": "rate(pg_stat_database_deadlocks{instance=\"$Instance\",datname=~\"$Database\"}[$Interval])",
               "interval": "",
               "legendFormat": "deadlocks",
               "refId": "A"
@@ -3425,7 +3425,7 @@
           "steppedLine": false,
           "targets": [
             {
-              "expr": "rate(pg_stat_database_temp_files{instance=\"$Instance\",datname=\"$Database\"}[$Interval])",
+              "expr": "rate(pg_stat_database_temp_files{instance=\"$Instance\",datname=~\"$Database\"}[$Interval])",
               "interval": "",
               "legendFormat": "temp_files",
               "refId": "A"
@@ -3488,14 +3488,14 @@
         "allValue": null,
         "current": {},
         "datasource": "victoriametrics",
-        "definition": "label_values({job=\"postgres-exporter\"}, instance)",
+        "definition": "label_values(pg_up{job=\"kubernetes-pods\"}, instance)",
         "hide": 0,
         "includeAll": false,
         "label": null,
         "multi": false,
         "name": "Instance",
         "options": [],
-        "query": "label_values({job=\"postgres-exporter\"}, instance)",
+        "query": "label_values(pg_up{job=\"kubernetes-pods\"}, instance)",
         "refresh": 1,
         "regex": "",
         "skipUrlSync": false,
